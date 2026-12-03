@@ -1,0 +1,84 @@
+{
+  "config": {
+    "id": "E15",
+    "title": "Parameter identifiability from simulated data",
+    "status": "implemented",
+    "research_question": "RQ3",
+    "objective": "Determine which base parameters are distinguishable from data collected while tracking different references, via regressor conditioning and noisy least squares.",
+    "hypothesis": "Persistently exciting references (multisine, fast sine) identify all 7 base parameters; slow or constant references leave some poorly determined.",
+    "independent_variables": [
+      "reference trajectory"
+    ],
+    "dependent_variables": [
+      "numerical rank and conditioning of the scaled regressor",
+      "median relative LS error per parameter"
+    ],
+    "controlled_variables": [
+      "Nominal robot (src/robot_dynamics/experiments/defaults.py)",
+      "Controller gains (fixed, not retuned)",
+      "Initial state = reference state at t=0",
+      "Torque limit 40 N m per joint (unless stated)",
+      "Solver and time step"
+    ],
+    "methodology": "tau = Y theta (7 base parameters). Y columns scaled by true theta for comparable singular values. Noise: Gaussian on measured torque, sigma = 1% rms(tau); q, qd, qdd noise-free (idealised).",
+    "limitations": [
+      "Both models are simulations: results do not establish behaviour of a physical robot.",
+      "Planar rigid 2R arm, viscous friction (unless stated), no actuator dynamics, perfect state measurement, no noise.",
+      "Noise-free kinematics is an idealisation; real identification needs filtered/differentiated measurements."
+    ],
+    "profiles": {
+      "quick": {
+        "duration": 4.0,
+        "trajectories": [
+          "hold",
+          "sine_low",
+          "sine",
+          "sine_high",
+          "multisine",
+          "p2p",
+          "cartesian"
+        ],
+        "n_noise": 20,
+        "noise_rel": 0.01
+      },
+      "full": {
+        "duration": 6.0,
+        "trajectories": [
+          "hold",
+          "sine_low",
+          "sine",
+          "sine_high",
+          "multisine",
+          "p2p",
+          "cartesian"
+        ],
+        "n_noise": 200,
+        "noise_rel": 0.01
+      }
+    }
+  },
+  "profile": "quick",
+  "profile_parameters": {
+    "duration": 4.0,
+    "trajectories": [
+      "hold",
+      "sine_low",
+      "sine",
+      "sine_high",
+      "multisine",
+      "p2p",
+      "cartesian"
+    ],
+    "n_noise": 20,
+    "noise_rel": 0.01
+  },
+  "seed": 0,
+  "runtime_seconds": 3.52,
+  "versions": {
+    "python": "3.12.3",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "pandas": "3.0.6"
+  },
+  "platform": "Linux-6.18.44-fc-v1098-x86_64-with-glibc2.39"
+}

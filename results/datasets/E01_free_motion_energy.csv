@@ -1,0 +1,4 @@
+method,dt,relative_energy_drift
+euler,0.001,0.016341369
+semi_implicit,0.001,0.013129569
+rk4,0.001,6.8199096e-09

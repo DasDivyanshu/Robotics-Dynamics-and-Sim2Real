@@ -1,0 +1,21 @@
+{
+  "id": "E05",
+  "title": "Combined physical uncertainty (2^3 factorial)",
+  "profile": "quick",
+  "seed": 0,
+  "tables": [
+    "factorial_runs",
+    "factorial_effects"
+  ],
+  "figures": [
+    "E05_effects.png"
+  ],
+  "summary": {
+    "levels": {
+      "mass": 0.2,
+      "inertia": 0.3,
+      "friction": 0.5,
+      "design": "nominal vs +delta"
+    }
+  }
+}

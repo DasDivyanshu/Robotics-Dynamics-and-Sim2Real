@@ -1,0 +1,45 @@
+id: E16
+title: Jacobian singularities
+status: implemented
+research_question: RQ1 (kinematic mapping)
+objective: Verify det J = l1 l2 sin q2 numerically, show conditioning near q2 = 0 and pi, and quantify
+  demands of Cartesian paths approaching the workspace boundary.
+hypothesis: Joint-velocity demand for fixed-time straight paths grows without bound as the path end approaches
+  the fully stretched boundary.
+independent_variables:
+- q2 (sweep)
+- path end radius / (l1+l2)
+dependent_variables:
+- det J, singular values, cond(J), reference peak joint velocity/acceleration, CT end-effector error
+controlled_variables:
+- Nominal robot (src/robot_dynamics/experiments/defaults.py)
+- Controller gains (fixed, not retuned)
+- Initial state = reference state at t=0
+- Torque limit 40 N m per joint (unless stated)
+- Solver and time step
+methodology: Computed torque on the matched model along a quintic-timed line from r=0.3 m at 0.5 rad polar
+  angle, elbow-up, torque limit 40 N m.
+limitations:
+- 'Both models are simulations: results do not establish behaviour of a physical robot.'
+- Planar rigid 2R arm, viscous friction (unless stated), no actuator dynamics, perfect state measurement,
+  no noise.
+profiles:
+  quick:
+    r_end_fractions:
+    - 0.5
+    - 0.7
+    - 0.85
+    - 0.95
+    - 0.99
+    move_time: 1.5
+  full:
+    r_end_fractions:
+    - 0.5
+    - 0.7
+    - 0.8
+    - 0.9
+    - 0.95
+    - 0.98
+    - 0.99
+    - 0.995
+    move_time: 1.5

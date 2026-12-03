@@ -1,0 +1,73 @@
+{
+  "config": {
+    "id": "E18",
+    "title": "Adaptive excitation analysis",
+    "status": "implemented",
+    "research_question": "RQ3",
+    "objective": "Show how reference richness affects tracking convergence versus parameter estimation error for the Slotine-Li controller.",
+    "hypothesis": "Tracking error is small for all references, but parameter errors remain large when the reference is not persistently exciting (hold, slow sine).",
+    "independent_variables": [
+      "reference (hold, sine_low, sine, multisine)"
+    ],
+    "dependent_variables": [
+      "late-half RMSE",
+      "final parameter relative errors",
+      "late-window regressor conditioning"
+    ],
+    "controlled_variables": [
+      "Nominal robot (src/robot_dynamics/experiments/defaults.py)",
+      "Controller gains (fixed, not retuned)",
+      "Initial state = reference state at t=0",
+      "Torque limit 40 N m per joint (unless stated)",
+      "Solver and time step"
+    ],
+    "methodology": "Plant mismatch +30% (m, I, b). Same controller and gains throughout. Tracking convergence and parameter convergence are reported separately.",
+    "limitations": [
+      "Both models are simulations: results do not establish behaviour of a physical robot.",
+      "Planar rigid 2R arm, viscous friction (unless stated), no actuator dynamics, perfect state measurement, no noise."
+    ],
+    "profiles": {
+      "quick": {
+        "duration": 15.0,
+        "mismatch": 0.3,
+        "references": [
+          "hold",
+          "sine_low",
+          "sine",
+          "multisine"
+        ]
+      },
+      "full": {
+        "duration": 40.0,
+        "mismatch": 0.3,
+        "references": [
+          "hold",
+          "sine_low",
+          "sine",
+          "sine_high",
+          "multisine"
+        ]
+      }
+    }
+  },
+  "profile": "quick",
+  "profile_parameters": {
+    "duration": 15.0,
+    "mismatch": 0.3,
+    "references": [
+      "hold",
+      "sine_low",
+      "sine",
+      "multisine"
+    ]
+  },
+  "seed": 0,
+  "runtime_seconds": 7.19,
+  "versions": {
+    "python": "3.12.3",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "pandas": "3.0.6"
+  },
+  "platform": "Linux-6.18.44-fc-v1098-x86_64-with-glibc2.39"
+}

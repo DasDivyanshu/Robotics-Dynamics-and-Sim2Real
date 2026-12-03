@@ -1,0 +1,13 @@
+{
+  "id": "E07",
+  "title": "Slotine-Li adaptive control under mismatch",
+  "profile": "quick",
+  "seed": 0,
+  "tables": [
+    "adaptive_comparison"
+  ],
+  "figures": [
+    "E07_adaptive.png"
+  ],
+  "summary": {}
+}

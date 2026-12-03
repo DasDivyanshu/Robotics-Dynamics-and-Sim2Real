@@ -1,0 +1,9 @@
+# Experimental methodology
+
+**Fairness.** Within a comparison all controllers share the plant, reference, initial state (equal to the reference at t = 0), duration, torque limit (40 N m unless stated), sampling (1 kHz), disturbances and metrics.
+**Tuning vs evaluation.** Gains (`experiments/defaults.py`) were chosen once on the nominal matched model and **never retuned per experiment**; they are one reasonable configuration, not optimal, and conclusions that depend on them are flagged (for example the E06 crossover).
+**Variables.** Each `experiments/*/config.yaml` lists independent, dependent and controlled variables, the hypothesis (written before looking at results), methodology and limitations; each generated README adds data, figures, summary and interpretation.
+**Profiles.** `quick` (laptop-scale; used for the committed results) and `full` (finer grids, longer runs, N = 300 Monte Carlo; **not executed in the development environment**).
+**Statistics.** Deterministic sweeps need no replication. Monte Carlo (E13, E14) reports mean, 95% t-interval of the mean, median, std, 5th/95th percentiles and *observed* extremes (never called worst-case bounds); seeds are recorded. Quick-profile N = 30 gives wide intervals.
+**Metrics** (`analysis/metrics.py`): joint RMSE (equal weighting of joints, rad), MAE, max error, per-joint values, end-effector RMSE/max (m), peak velocity/acceleration/torque, saturation duration/fraction, `J_tau`, `W_act`, `W_fric`. Settling time: earliest time after which the error stays within a band to the end of the record (undefined/NaN otherwise); overshoot only for point-to-point moves.
+**Honesty rules.** Planned work is marked planned (E17). A design change made after seeing a first result (E05) is disclosed in its README. Hypotheses contradicted by data are reported as such (`research/hypotheses.md`).

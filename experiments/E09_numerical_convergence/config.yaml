@@ -1,0 +1,63 @@
+id: E09
+title: Numerical convergence under step refinement
+status: implemented
+research_question: RQ4
+objective: Measure error vs step size/tolerance, observed convergence order, energy drift and cost for
+  each integrator.
+hypothesis: Euler and semi-implicit Euler converge at first order, RK4 at fourth order (asymptotically);
+  adaptive solvers reach small error at fewer evaluations.
+independent_variables:
+- method
+- time step (fixed-step) or rtol (SciPy)
+dependent_variables:
+- max joint error vs reference, observed order, relative energy drift, wall time
+controlled_variables:
+- Initial condition
+- Duration
+- Model parameters (nominal, no friction)
+methodology: 'Unforced frictionless motion from q=[0.5,0.8], qd=0. Reference: DOP853 rtol=1e-13, atol=1e-14
+  - itself a numerical solution, not exact truth. Observed order = log-log slope over the three smallest
+  steps.'
+limitations:
+- 'Both models are simulations: results do not establish behaviour of a physical robot.'
+- Planar rigid 2R arm, viscous friction (unless stated), no actuator dynamics, perfect state measurement,
+  no noise.
+- Wall times are single-run, single-machine and include per-sample post-processing; use right-hand-side
+  evaluation counts for cost comparison.
+- Radau is supported by the engine but no stiff regime is investigated.
+profiles:
+  quick:
+    duration: 2.0
+    dts:
+    - 0.02
+    - 0.01
+    - 0.005
+    - 0.0025
+    - 0.00125
+    - 0.000625
+    tols:
+    - 0.001
+    - 1.0e-05
+    - 1.0e-07
+    - 1.0e-09
+    - 1.0e-11
+  full:
+    duration: 4.0
+    dts:
+    - 0.02
+    - 0.01
+    - 0.005
+    - 0.0025
+    - 0.00125
+    - 0.000625
+    - 0.0003125
+    tols:
+    - 0.001
+    - 0.0001
+    - 1.0e-05
+    - 1.0e-06
+    - 1.0e-07
+    - 1.0e-08
+    - 1.0e-09
+    - 1.0e-10
+    - 1.0e-11

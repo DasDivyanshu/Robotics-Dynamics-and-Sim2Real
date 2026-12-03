@@ -1,0 +1,15 @@
+{
+  "id": "E04",
+  "title": "Friction uncertainty",
+  "profile": "quick",
+  "seed": 0,
+  "tables": [
+    "sweep",
+    "coulomb"
+  ],
+  "figures": [
+    "E04_rmse_vs_deviation.png",
+    "E04_coulomb.png"
+  ],
+  "summary": {}
+}

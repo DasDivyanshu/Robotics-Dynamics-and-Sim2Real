@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "robot-dynamics-sim2real"
+version = "0.1.0"
+description = "Planar 2R manipulator dynamics, model uncertainty, numerical reliability and control (a computational analogue of the sim-to-real gap)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Divyanshu" }]
+dependencies = ["numpy>=1.24", "scipy>=1.10", "sympy>=1.12", "pandas>=2.0", "matplotlib>=3.7", "pyyaml>=6.0"]
+
+[project.urls]
+Repository = "https://github.com/DasDivyanshu/robot-dynamics-sim2real"
+Issues = "https://github.com/DasDivyanshu/robot-dynamics-sim2real/issues"
+
+[project.optional-dependencies]
+notebooks = ["ipywidgets>=8", "jupyter"]
+dev = ["pytest>=7", "hypothesis>=6", "ruff", "mypy"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "tests"]
+
+[tool.ruff]
+line-length = 140
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W"]
+ignore = ["E501", "E741", "E702", "E731",     # long lines, ambiguous names (l, I follow the maths), compact statements, lambdas
+          "E401", "E402", "E701"]           # style rules matched by existing scripts/tests (sys.path/env set before imports, one-line loops)

@@ -1,0 +1,13 @@
+{
+  "id": "E12",
+  "title": "Torque saturation",
+  "profile": "quick",
+  "seed": 0,
+  "tables": [
+    "saturation"
+  ],
+  "figures": [
+    "E12_saturation.png"
+  ],
+  "summary": {}
+}

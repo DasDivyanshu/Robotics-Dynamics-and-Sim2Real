@@ -1,0 +1,77 @@
+{
+  "config": {
+    "id": "E07",
+    "title": "Slotine-Li adaptive control under mismatch",
+    "status": "implemented",
+    "research_question": "RQ3",
+    "objective": "Evaluate whether adaptation reduces degradation relative to PID, computed torque and the same law with adaptation frozen (Gamma = 0).",
+    "hypothesis": "Adaptive control reduces late-time tracking error relative to its frozen ablation; it does not necessarily beat computed torque or PID in every condition (not assumed).",
+    "independent_variables": [
+      "mismatch level s",
+      "controller (pid, computed_torque, adaptive_frozen, adaptive)"
+    ],
+    "dependent_variables": [
+      "RMSE (whole run), RMSE (second half), final parameter relative errors"
+    ],
+    "controlled_variables": [
+      "Nominal robot (src/robot_dynamics/experiments/defaults.py)",
+      "Controller gains (fixed, not retuned)",
+      "Initial state = reference state at t=0",
+      "Torque limit 40 N m per joint (unless stated)",
+      "Solver and time step"
+    ],
+    "methodology": "Reference: q_d = [0.5, 0.8] + [0.6, 0.8] sin(2 pi 0.5 t). RK4 fixed step dt = 1e-3 s, sampled-data (zero-order-hold) control; plant = reference model; controllers use the nominal model. Slotine-Li with regressor of 7 base parameters, projection to a box, forward-Euler adaptation. Parameter error is reported as observed, with no convergence claim.",
+    "limitations": [
+      "Both models are simulations: results do not establish behaviour of a physical robot.",
+      "Planar rigid 2R arm, viscous friction (unless stated), no actuator dynamics, perfect state measurement, no noise."
+    ],
+    "profiles": {
+      "quick": {
+        "duration": 8.0,
+        "levels": [
+          -0.4,
+          -0.2,
+          0.0,
+          0.2,
+          0.4
+        ]
+      },
+      "full": {
+        "duration": 15.0,
+        "levels": [
+          -0.5,
+          -0.4,
+          -0.3,
+          -0.2,
+          -0.1,
+          0.0,
+          0.1,
+          0.2,
+          0.3,
+          0.4,
+          0.5
+        ]
+      }
+    }
+  },
+  "profile": "quick",
+  "profile_parameters": {
+    "duration": 8.0,
+    "levels": [
+      -0.4,
+      -0.2,
+      0.0,
+      0.2,
+      0.4
+    ]
+  },
+  "seed": 0,
+  "runtime_seconds": 18.0,
+  "versions": {
+    "python": "3.12.3",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "pandas": "3.0.6"
+  },
+  "platform": "Linux-6.18.44-fc-v1098-x86_64-with-glibc2.39"
+}

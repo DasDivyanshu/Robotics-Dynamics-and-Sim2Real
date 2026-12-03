@@ -1,0 +1,13 @@
+method,dt,diverged,t_end_reached,rel_energy_drift,max_energy_ratio
+euler,0.005,False,6,0.091083607,1.5922938
+euler,0.002,False,6,0.073199785,1.4318268
+euler,0.001,False,6,0.032053969,1.1851944
+euler,0.0005,False,6,0.017556689,1.0984877
+semi_implicit,0.005,False,6,0.18114372,1.3089034
+semi_implicit,0.002,False,6,0.043290939,1.1561855
+semi_implicit,0.001,False,6,0.052843889,1.0715516
+semi_implicit,0.0005,False,6,0.023190121,1.0363545
+rk4,0.005,False,6,3.4585199e-05,1.0000544
+rk4,0.002,False,6,4.0582604e-07,1.0000022
+rk4,0.001,False,6,2.9696075e-08,1.0000002
+rk4,0.0005,False,6,1.9724672e-09,1

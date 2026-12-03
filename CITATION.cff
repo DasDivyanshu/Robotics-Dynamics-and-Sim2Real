@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata in this file."
+title: "robot-dynamics-sim2real: Physics-Based Robotic Manipulator Dynamics, Model Uncertainty and the Sim-to-Real Gap"
+type: software
+version: 0.1.0
+license: MIT
+authors:
+  - given-names: "Divyanshu"
+repository-code: "https://github.com/DasDivyanshu/robot-dynamics-sim2real"
+url: "https://github.com/DasDivyanshu/robot-dynamics-sim2real"
+abstract: "Python package, experiments and notebooks studying how model mismatch affects simulation and control of a planar two-link manipulator. Computational study only; no hardware validation."
+keywords: [robotics, manipulator dynamics, computed torque, adaptive control, model uncertainty, numerical integration]

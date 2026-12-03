@@ -1,0 +1,13 @@
+controller,effect,effect_on_rmse
+computed_torque,mass,0.01072017
+computed_torque,inertia,0.00050141864
+computed_torque,friction,0.0054616567
+computed_torque,mass*inertia,-0.00031384014
+computed_torque,mass*friction,-0.003034929
+computed_torque,inertia*friction,-0.00033420323
+pid,mass,0.0021581432
+pid,inertia,0.00016335907
+pid,friction,8.1382123e-05
+pid,mass*inertia,8.1988652e-07
+pid,mass*friction,-6.1160209e-06
+pid,inertia*friction,-5.0096577e-07

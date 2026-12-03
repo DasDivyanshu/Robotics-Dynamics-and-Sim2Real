@@ -1,0 +1,13 @@
+{
+  "id": "E18",
+  "title": "Adaptive excitation analysis",
+  "profile": "quick",
+  "seed": 0,
+  "tables": [
+    "excitation"
+  ],
+  "figures": [
+    "E18_excitation.png"
+  ],
+  "summary": {}
+}

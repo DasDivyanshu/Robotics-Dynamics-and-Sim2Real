@@ -1,0 +1,16 @@
+{
+  "id": "E16",
+  "title": "Jacobian singularities",
+  "profile": "quick",
+  "seed": 0,
+  "tables": [
+    "jacobian_sweep",
+    "approach_to_boundary"
+  ],
+  "figures": [
+    "E16_singularities.png"
+  ],
+  "summary": {
+    "max_abs_det_error_vs_l1l2sinq2": 8.326672684688674e-17
+  }
+}

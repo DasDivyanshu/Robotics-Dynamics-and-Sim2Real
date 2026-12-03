@@ -1,0 +1,16 @@
+{
+  "id": "E15",
+  "title": "Parameter identifiability from simulated data",
+  "profile": "quick",
+  "seed": 0,
+  "tables": [
+    "identifiability",
+    "singular_values"
+  ],
+  "figures": [
+    "E15_identifiability.png"
+  ],
+  "summary": {
+    "noise_model": "i.i.d. Gaussian on measured torque, sigma = 0.01 x rms(tau); q, qd, qdd noise-free"
+  }
+}

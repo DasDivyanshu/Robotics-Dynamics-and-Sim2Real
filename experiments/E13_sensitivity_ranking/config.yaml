@@ -1,0 +1,38 @@
+id: E13
+title: Parameter sensitivity ranking
+status: implemented
+research_question: RQ1
+objective: 'Rank which physical parameters most influence tracking RMSE: local one-at-a-time slopes and
+  global Spearman rank correlations from Monte Carlo samples.'
+hypothesis: Gravity-related parameters (masses, COM locations) rank above rotational inertias for this
+  arm.
+independent_variables:
+- parameter (m1, m2, c1, c2, I1, I2, b1, b2)
+- controller (pid, computed_torque)
+dependent_variables:
+- mean |dRMSE/d(relative change)|
+- Spearman correlation of |delta| with RMSE
+controlled_variables:
+- Nominal robot (src/robot_dynamics/experiments/defaults.py)
+- Controller gains (fixed, not retuned)
+- Initial state = reference state at t=0
+- Torque limit 40 N m per joint (unless stated)
+- Solver and time step
+methodology: 'Reference: q_d = [0.5, 0.8] + [0.6, 0.8] sin(2 pi 0.5 t). RK4 fixed step dt = 1e-3 s, sampled-data
+  (zero-order-hold) control; plant = reference model; controllers use the nominal model. Local step 10%.
+  Global: truncated-normal relative deviations (sigma m,I 10%, c 5%, b 30%, truncation 2 sigma). Spearman
+  is a screening measure, not a variance decomposition.'
+limitations:
+- 'Both models are simulations: results do not establish behaviour of a physical robot.'
+- Planar rigid 2R arm, viscous friction (unless stated), no actuator dynamics, perfect state measurement,
+  no noise.
+- Finite-sample rank correlations have sampling error that is not tabulated here.
+profiles:
+  quick:
+    duration: 3.0
+    n_samples: 30
+    rel_step: 0.1
+  full:
+    duration: 6.0
+    n_samples: 200
+    rel_step: 0.1

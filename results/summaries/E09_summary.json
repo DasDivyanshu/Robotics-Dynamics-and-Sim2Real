@@ -1,0 +1,21 @@
+{
+  "id": "E09",
+  "title": "Numerical convergence under step refinement",
+  "profile": "quick",
+  "seed": 0,
+  "tables": [
+    "convergence"
+  ],
+  "figures": [
+    "E09_convergence.png"
+  ],
+  "summary": {
+    "observed_order_last_three_dts": {
+      "euler": 0.8685709452752797,
+      "rk4": 4.136246250137082,
+      "semi_implicit": 1.1461465970388436
+    },
+    "reference": "DOP853 rtol=1e-13, atol=1e-14 (itself numerical, not exact truth)",
+    "cost_note": "n_rhs_evals (right-hand-side evaluations) is the hardware-independent cost measure; wall time includes per-sample output post-processing and is biased against fixed-step runs"
+  }
+}

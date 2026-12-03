@@ -1,0 +1,96 @@
+{
+  "config": {
+    "id": "E06",
+    "title": "PID vs computed torque under growing mismatch",
+    "status": "implemented",
+    "research_question": "RQ2",
+    "objective": "Quantify how computed-torque performance degrades with mismatch and compare it with PID under identical conditions.",
+    "hypothesis": "Computed torque beats PID when the model is accurate and degrades faster with mismatch; PID is nearly insensitive. A crossover mismatch level may exist (reported only if observed).",
+    "independent_variables": [
+      "combined mismatch level s: plant m, I, b = nominal x (1+s)",
+      "controller"
+    ],
+    "dependent_variables": [
+      "RMSE, max error, ee RMSE, peak torque, J_tau",
+      "crossover level"
+    ],
+    "controlled_variables": [
+      "Nominal robot (src/robot_dynamics/experiments/defaults.py)",
+      "Controller gains (fixed, not retuned)",
+      "Initial state = reference state at t=0",
+      "Torque limit 40 N m per joint (unless stated)",
+      "Solver and time step"
+    ],
+    "methodology": "Reference: q_d = [0.5, 0.8] + [0.6, 0.8] sin(2 pi 0.5 t). RK4 fixed step dt = 1e-3 s, sampled-data (zero-order-hold) control; plant = reference model; controllers use the nominal model. Crossover by linear interpolation of the RMSE difference between grid points.",
+    "limitations": [
+      "Both models are simulations: results do not establish behaviour of a physical robot.",
+      "Planar rigid 2R arm, viscous friction (unless stated), no actuator dynamics, perfect state measurement, no noise."
+    ],
+    "profiles": {
+      "quick": {
+        "duration": 3.0,
+        "levels": [
+          -0.4,
+          -0.3,
+          -0.2,
+          -0.1,
+          0.0,
+          0.1,
+          0.2,
+          0.3,
+          0.4
+        ]
+      },
+      "full": {
+        "duration": 6.0,
+        "levels": [
+          -0.5,
+          -0.45,
+          -0.4,
+          -0.35,
+          -0.3,
+          -0.25,
+          -0.2,
+          -0.15,
+          -0.1,
+          -0.05,
+          0.0,
+          0.05,
+          0.1,
+          0.15,
+          0.2,
+          0.25,
+          0.3,
+          0.35,
+          0.4,
+          0.45,
+          0.5
+        ]
+      }
+    }
+  },
+  "profile": "quick",
+  "profile_parameters": {
+    "duration": 3.0,
+    "levels": [
+      -0.4,
+      -0.3,
+      -0.2,
+      -0.1,
+      0.0,
+      0.1,
+      0.2,
+      0.3,
+      0.4
+    ]
+  },
+  "seed": 0,
+  "runtime_seconds": 6.16,
+  "versions": {
+    "python": "3.12.3",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "pandas": "3.0.6"
+  },
+  "platform": "Linux-6.18.44-fc-v1098-x86_64-with-glibc2.39"
+}

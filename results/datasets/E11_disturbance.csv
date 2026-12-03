@@ -1,0 +1,7 @@
+disturbance,controller,max_error_after_onset,settling_time_s,rmse,peak_tau
+step,pid,0.0021595808,2.5,0.0050114976,12.637189
+step,computed_torque,0.03116577,,0.015209517,11.49656
+step,adaptive,0.0044356033,2.5,0.0014800238,11.496429
+sinusoid_1Hz,pid,0.0027121923,2.5,0.0051215585,12.637189
+sinusoid_1Hz,computed_torque,0.028294264,,0.0098796119,11.49656
+sinusoid_1Hz,adaptive,0.0056897547,4.367,0.0022834517,11.496429

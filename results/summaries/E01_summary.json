@@ -1,0 +1,17 @@
+{
+  "id": "E01",
+  "title": "Baseline manipulator dynamics (matched model)",
+  "profile": "quick",
+  "seed": 0,
+  "tables": [
+    "matched_metrics",
+    "free_motion_energy"
+  ],
+  "figures": [
+    "E01_baseline.png"
+  ],
+  "summary": {
+    "energy_lost_to_friction_J": 11.956350655839572,
+    "energy_change_free_friction_J": -11.95634676846354
+  }
+}

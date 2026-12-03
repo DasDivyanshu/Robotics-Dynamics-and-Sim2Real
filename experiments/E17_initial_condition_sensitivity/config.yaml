@@ -1,0 +1,25 @@
+id: E17
+title: Initial-condition sensitivity
+status: planned (not implemented)
+research_question: RQ4 (candidate)
+objective: 'Planned: sensitivity of free-motion response to initial joint configurations
+  and velocities.'
+hypothesis: Not yet formulated.
+independent_variables:
+- initial joint angles/velocities
+dependent_variables:
+- response divergence measures
+controlled_variables:
+- Nominal robot (src/robot_dynamics/experiments/defaults.py)
+- Controller gains (fixed, not retuned)
+- Initial state = reference state at t=0
+- Torque limit 40 N m per joint (unless stated)
+- Solver and time step
+methodology: Not implemented.
+limitations:
+- 'Both models are simulations: results do not establish behaviour of a physical robot.'
+- Planar rigid 2R arm, viscous friction (unless stated), no actuator dynamics, perfect
+  state measurement, no noise.
+profiles:
+  quick: {}
+  full: {}

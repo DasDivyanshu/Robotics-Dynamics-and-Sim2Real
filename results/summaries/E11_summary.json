@@ -1,0 +1,15 @@
+{
+  "id": "E11",
+  "title": "External disturbance sensitivity",
+  "profile": "quick",
+  "seed": 0,
+  "tables": [
+    "disturbance"
+  ],
+  "figures": [
+    "E11_error_traces.png"
+  ],
+  "summary": {
+    "settling_band_rad": 0.005
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "E10",
+  "title": "Numerical stability",
+  "profile": "quick",
+  "seed": 0,
+  "tables": [
+    "energy_drift",
+    "gain_vs_dt"
+  ],
+  "figures": [
+    "E10_stability.png"
+  ],
+  "summary": {}
+}

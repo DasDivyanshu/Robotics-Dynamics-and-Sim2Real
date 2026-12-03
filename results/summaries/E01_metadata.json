@@ -1,0 +1,54 @@
+{
+  "config": {
+    "id": "E01",
+    "title": "Baseline manipulator dynamics (matched model)",
+    "status": "implemented",
+    "research_question": "RQ1, RQ4 (baseline)",
+    "objective": "Establish matched-model reference behaviour: tracking residuals of each controller, energy bookkeeping, and simulator energy conservation.",
+    "hypothesis": "With a matched model, computed torque tracks to a small residual set by sampled-data discretisation; unforced frictionless energy is conserved by RK4 to ~1e-6 relative but drifts for the Euler variants; friction dissipates energy.",
+    "independent_variables": [
+      "controller (PID, computed torque, adaptive)",
+      "integration method (free motion only)"
+    ],
+    "dependent_variables": [
+      "RMSE, max error, peak torque, J_tau, energy-balance residual",
+      "relative energy drift"
+    ],
+    "controlled_variables": [
+      "Nominal robot (src/robot_dynamics/experiments/defaults.py)",
+      "Controller gains (fixed, not retuned)",
+      "Initial state = reference state at t=0",
+      "Torque limit 40 N m per joint (unless stated)",
+      "Solver and time step"
+    ],
+    "methodology": "Reference: q_d = [0.5, 0.8] + [0.6, 0.8] sin(2 pi 0.5 t). RK4 fixed step dt = 1e-3 s, sampled-data (zero-order-hold) control; plant = reference model; controllers use the nominal model. Energy balance: E(t)-E(0) = W_act + W_ext - W_fric.",
+    "limitations": [
+      "Both models are simulations: results do not establish behaviour of a physical robot.",
+      "Planar rigid 2R arm, viscous friction (unless stated), no actuator dynamics, perfect state measurement, no noise."
+    ],
+    "profiles": {
+      "quick": {
+        "duration": 3.0,
+        "free_duration": 3.0
+      },
+      "full": {
+        "duration": 6.0,
+        "free_duration": 10.0
+      }
+    }
+  },
+  "profile": "quick",
+  "profile_parameters": {
+    "duration": 3.0,
+    "free_duration": 3.0
+  },
+  "seed": 0,
+  "runtime_seconds": 2.36,
+  "versions": {
+    "python": "3.12.3",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "pandas": "3.0.6"
+  },
+  "platform": "Linux-6.18.44-fc-v1098-x86_64-with-glibc2.39"
+}

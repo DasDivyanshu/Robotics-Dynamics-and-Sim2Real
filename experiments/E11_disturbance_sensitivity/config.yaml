@@ -1,0 +1,42 @@
+id: E11
+title: External disturbance sensitivity
+status: implemented
+research_question: RQ2, RQ3
+objective: Measure response to a torque step and a 1 Hz sinusoidal disturbance at joint torques, with
+  a matched model.
+hypothesis: Controllers differ in peak error and recovery; integral action (PID) removes steady offset
+  after a step; computed torque has no integral action and keeps a steady offset limited by its proportional
+  gain.
+independent_variables:
+- disturbance type
+- controller
+dependent_variables:
+- max error after onset
+- settling time (band 0.005 rad, sustained to end of record, >=0.5 s)
+controlled_variables:
+- Nominal robot (src/robot_dynamics/experiments/defaults.py)
+- Controller gains (fixed, not retuned)
+- Initial state = reference state at t=0
+- Torque limit 40 N m per joint (unless stated)
+- Solver and time step
+methodology: 'Reference: quintic point-to-point [0.2,0.2]->[1.2,-0.6] then hold. Disturbance applied as
+  external generalized force, zero-order hold.'
+limitations:
+- 'Both models are simulations: results do not establish behaviour of a physical robot.'
+- Planar rigid 2R arm, viscous friction (unless stated), no actuator dynamics, perfect state measurement,
+  no noise.
+profiles:
+  quick:
+    duration: 5.0
+    t_on: 2.5
+    amp:
+    - 1.0
+    - 0.5
+    band: 0.005
+  full:
+    duration: 8.0
+    t_on: 3.0
+    amp:
+    - 1.0
+    - 0.5
+    band: 0.005

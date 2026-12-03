@@ -1,0 +1,13 @@
+{
+  "id": "E08",
+  "title": "Reference-trajectory comparison",
+  "profile": "quick",
+  "seed": 0,
+  "tables": [
+    "trajectory_suite"
+  ],
+  "figures": [
+    "E08_trajectory_comparison.png"
+  ],
+  "summary": {}
+}

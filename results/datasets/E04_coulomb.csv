@@ -1,0 +1,11 @@
+model,coulomb_Nm,controller,rmse,max_abs_error,ee_rmse,peak_tau,sat_fraction,J_tau
+viscous nominal + Coulomb(tanh) in plant,0,pid,0.011250439,0.022687756,0.013461422,15.490544,0,202.18935
+viscous nominal + Coulomb(tanh) in plant,0,computed_torque,9.0340368e-05,0.00021110646,6.0085589e-05,15.441413,0,198.94997
+viscous nominal + Coulomb(tanh) in plant,0.05,pid,0.011271001,0.022644205,0.013476286,15.563049,0,202.40606
+viscous nominal + Coulomb(tanh) in plant,0.05,computed_torque,0.0023759061,0.0057775949,0.00089919646,15.485872,0,199.13048
+viscous nominal + Coulomb(tanh) in plant,0.1,pid,0.011294065,0.022600659,0.013493087,15.646954,0,202.65375
+viscous nominal + Coulomb(tanh) in plant,0.1,computed_torque,0.0048092362,0.011645806,0.0018480837,15.5412,0,199.3411
+viscous nominal + Coulomb(tanh) in plant,0.2,pid,0.011347462,0.022513791,0.013532329,15.812152,0,203.2407
+viscous nominal + Coulomb(tanh) in plant,0.2,computed_torque,0.0096655463,0.023352133,0.0037443387,15.661027,0,199.83817
+viscous nominal + Coulomb(tanh) in plant,0.4,pid,0.011482436,0.022340669,0.013633021,16.137533,0,204.77693
+viscous nominal + Coulomb(tanh) in plant,0.4,computed_torque,0.019301378,0.046613425,0.0075182153,15.907424,0,201.10054

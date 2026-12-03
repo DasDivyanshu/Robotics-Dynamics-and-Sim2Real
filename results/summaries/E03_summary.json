@@ -1,0 +1,15 @@
+{
+  "id": "E03",
+  "title": "Inertia and COM-location uncertainty",
+  "profile": "quick",
+  "seed": 0,
+  "tables": [
+    "sweep",
+    "com_sweep"
+  ],
+  "figures": [
+    "E03_rmse_vs_deviation.png",
+    "E03_com_sweep.png"
+  ],
+  "summary": {}
+}

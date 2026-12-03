@@ -1,0 +1,43 @@
+{
+  "id": "E14",
+  "title": "Monte Carlo uncertainty analysis",
+  "profile": "quick",
+  "seed": 0,
+  "tables": [
+    "samples",
+    "statistics"
+  ],
+  "figures": [
+    "E14_rmse_histograms.png"
+  ],
+  "summary": {
+    "sampling_independent": {
+      "n": 30,
+      "seed": 0,
+      "rejected": 0,
+      "spread": {
+        "m1": 0.1,
+        "m2": 0.1,
+        "c1": 0.05,
+        "c2": 0.05,
+        "I1": 0.1,
+        "I2": 0.1,
+        "b1": 0.3,
+        "b2": 0.3
+      }
+    },
+    "sampling_mass_inertia_coupled": {
+      "n": 30,
+      "seed": 1,
+      "rejected": 0,
+      "spread": {
+        "m1": 0.1,
+        "m2": 0.1,
+        "c1": 0.05,
+        "c2": 0.05,
+        "b1": 0.3,
+        "b2": 0.3
+      }
+    }
+  }
+}

@@ -1,0 +1,39 @@
+id: E05
+title: Combined physical uncertainty (2^3 factorial)
+status: implemented
+research_question: RQ1
+objective: Estimate main effects and two-factor interactions of mass, inertia and friction mismatch on
+  tracking RMSE.
+hypothesis: Main effect of mass dominates; interactions are small relative to main effects.
+independent_variables:
+- mass level (nominal, +20%)
+- inertia level (nominal, +30%)
+- friction level (nominal, +50%)
+dependent_variables:
+- RMSE and companions; factorial effects
+controlled_variables:
+- Nominal robot (src/robot_dynamics/experiments/defaults.py)
+- Controller gains (fixed, not retuned)
+- Initial state = reference state at t=0
+- Torque limit 40 N m per joint (unless stated)
+- Solver and time step
+methodology: 'Reference: q_d = [0.5, 0.8] + [0.6, 0.8] sin(2 pi 0.5 t). RK4 fixed step dt = 1e-3 s, sampled-data
+  (zero-order-hold) control; plant = reference model; controllers use the nominal model. Full 2^3 factorial
+  with levels {nominal, +delta}; effect = mean(RMSE | high) - mean(RMSE | low). Deterministic: no replication
+  needed. (Symmetric -/+ levels were tried first and abandoned because RMSE is V-shaped in the mismatch,
+  which cancels signed main effects.)'
+limitations:
+- 'Both models are simulations: results do not establish behaviour of a physical robot.'
+- Planar rigid 2R arm, viscous friction (unless stated), no actuator dynamics, perfect state measurement,
+  no noise.
+profiles:
+  quick:
+    duration: 3.0
+    mass: 0.2
+    inertia: 0.3
+    friction: 0.5
+  full:
+    duration: 6.0
+    mass: 0.2
+    inertia: 0.3
+    friction: 0.5

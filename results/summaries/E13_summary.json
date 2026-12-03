@@ -1,0 +1,51 @@
+{
+  "id": "E13",
+  "title": "Parameter sensitivity ranking",
+  "profile": "quick",
+  "seed": 0,
+  "tables": [
+    "sensitivity"
+  ],
+  "figures": [
+    "E13_sensitivity.png"
+  ],
+  "summary": {
+    "ranking_local": {
+      "computed_torque": [
+        "c2",
+        "c1",
+        "m1",
+        "m2",
+        "b2",
+        "I2",
+        "b1",
+        "I1"
+      ],
+      "pid": [
+        "m2",
+        "c2",
+        "c1",
+        "m1",
+        "I2",
+        "I1",
+        "b2",
+        "b1"
+      ]
+    },
+    "sampling": {
+      "n": 30,
+      "spread": {
+        "m1": 0.1,
+        "m2": 0.1,
+        "c1": 0.05,
+        "c2": 0.05,
+        "I1": 0.1,
+        "I2": 0.1,
+        "b1": 0.3,
+        "b2": 0.3
+      },
+      "rejected": 0,
+      "seed": 0
+    }
+  }
+}

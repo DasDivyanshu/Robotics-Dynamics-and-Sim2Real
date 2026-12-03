@@ -1,0 +1,114 @@
+{
+  "config": {
+    "id": "E10",
+    "title": "Numerical stability",
+    "status": "implemented",
+    "research_question": "RQ4",
+    "objective": "Characterise energy drift of fixed-step schemes vs dt over longer runs, and the (gain, dt) region where sampled-data computed torque stays stable for Euler vs RK4.",
+    "hypothesis": "Explicit Euler gains energy and diverges at large dt; stability of closed-loop computed torque degrades when omega_n*dt becomes O(1); RK4 tolerates larger omega_n*dt.",
+    "independent_variables": [
+      "method",
+      "dt",
+      "computed-torque natural frequency omega_n (Kp=omega_n^2, Kd=2 omega_n)"
+    ],
+    "dependent_variables": [
+      "divergence, relative energy drift, RMSE"
+    ],
+    "controlled_variables": [
+      "Nominal robot (src/robot_dynamics/experiments/defaults.py)",
+      "Controller gains (fixed, not retuned)",
+      "Initial state = reference state at t=0",
+      "Torque limit 40 N m per joint (unless stated)",
+      "Solver and time step"
+    ],
+    "methodology": "Part A: unforced frictionless motion. Part B: matched-model computed torque, unlimited torque, 1 s of the sine reference; classified ok (RMSE<=0.1 rad), poor, or diverged.",
+    "limitations": [
+      "Both models are simulations: results do not establish behaviour of a physical robot.",
+      "Planar rigid 2R arm, viscous friction (unless stated), no actuator dynamics, perfect state measurement, no noise."
+    ],
+    "profiles": {
+      "quick": {
+        "duration": 6.0,
+        "dts": [
+          0.005,
+          0.002,
+          0.001,
+          0.0005
+        ],
+        "omegas": [
+          20,
+          50,
+          100,
+          200,
+          400
+        ],
+        "gain_dts": [
+          0.001,
+          0.002,
+          0.005,
+          0.01,
+          0.02
+        ]
+      },
+      "full": {
+        "duration": 20.0,
+        "dts": [
+          0.005,
+          0.002,
+          0.001,
+          0.0005,
+          0.00025
+        ],
+        "omegas": [
+          20,
+          50,
+          100,
+          200,
+          400,
+          800
+        ],
+        "gain_dts": [
+          0.0005,
+          0.001,
+          0.002,
+          0.005,
+          0.01,
+          0.02
+        ]
+      }
+    }
+  },
+  "profile": "quick",
+  "profile_parameters": {
+    "duration": 6.0,
+    "dts": [
+      0.005,
+      0.002,
+      0.001,
+      0.0005
+    ],
+    "omegas": [
+      20,
+      50,
+      100,
+      200,
+      400
+    ],
+    "gain_dts": [
+      0.001,
+      0.002,
+      0.005,
+      0.01,
+      0.02
+    ]
+  },
+  "seed": 0,
+  "runtime_seconds": 5.24,
+  "versions": {
+    "python": "3.12.3",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "pandas": "3.0.6"
+  },
+  "platform": "Linux-6.18.44-fc-v1098-x86_64-with-glibc2.39"
+}
