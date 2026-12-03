@@ -1,0 +1,14 @@
+name: quality
+on: [push, pull_request]
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -e ".[dev]"
+      - run: ruff check src tests scripts
+      - name: Type check (informational; not yet clean-by-design)
+        run: mypy src/robot_dynamics --ignore-missing-imports
+        continue-on-error: true
